@@ -4,6 +4,17 @@ All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-09
+
+### Security
+
+- API responses are capped at 1 MiB. `curl` stops the transfer at the cap, and
+  an aborted or oversized response is discarded before it is parsed.
+- Coin names and symbols from the API and the cache file are rendered as plain
+  text, limited in length, and stripped of control, bidi and zero-width
+  characters, so remote text can no longer be interpreted as markup.
+- Requests are restricted to HTTPS.
+
 ## [1.1.1] - 2026-12-09
 
 ### Fixed
@@ -53,6 +64,7 @@ All notable changes to this plugin are documented here. The format follows
 - Bar pill with the Bitcoin Cash price and 24h direction.
 - Popup panel with a 1D / 7D / 30D / 1Y chart, market stats and coin search.
 
+[1.1.2]: https://github.com/fran-dv/bch-crypto-panel-omarchy/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/fran-dv/bch-crypto-panel-omarchy/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/fran-dv/bch-crypto-panel-omarchy/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/fran-dv/bch-crypto-panel-omarchy/compare/v1.0.0...v1.0.1

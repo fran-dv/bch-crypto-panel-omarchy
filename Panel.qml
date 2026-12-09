@@ -453,12 +453,14 @@ Panel {
                 spacing: Style.space(8)
 
                 Text {
+                  textFormat: Text.PlainText
                   text: result.modelData.name
                   color: result.hot ? Style.hoverStateColor(root.fg, Commons.Color.accent) : root.fg
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.body
                 }
                 Text {
+                  textFormat: Text.PlainText
                   text: result.modelData.symbol
                   color: root.muted
                   font.family: root.fontFamily
@@ -467,6 +469,7 @@ Panel {
                 }
               }
               Text {
+                textFormat: Text.PlainText
                 visible: !isNaN(result.modelData.rank)
                 anchors.right: parent.right
                 anchors.rightMargin: Style.space(10)
@@ -502,6 +505,7 @@ Panel {
               spacing: Style.space(8)
 
               Text {
+                textFormat: Text.PlainText
                 id: coinName
                 text: root.activeData ? root.activeData.name : (root.viewingDefault ? "Bitcoin Cash" : "Loading…")
                 color: root.fg
@@ -510,6 +514,7 @@ Panel {
                 font.bold: true
               }
               Text {
+                textFormat: Text.PlainText
                 visible: !!root.activeData
                 text: root.activeData ? root.activeData.symbol + (isNaN(root.activeData.rank) ? "" : "  ·  #" + root.activeData.rank) : ""
                 color: root.muted
@@ -523,6 +528,7 @@ Panel {
               spacing: Style.space(10)
 
               Text {
+                textFormat: Text.PlainText
                 id: bigPrice
                 text: root.activeData ? Model.formatPrice(root.activeData.price) : "—"
                 color: root.fg
@@ -531,6 +537,7 @@ Panel {
                 font.bold: true
               }
               Text {
+                textFormat: Text.PlainText
                 visible: !!root.activeData
                 anchors.baseline: bigPrice.baseline
                 text: root.activeData ? Model.formatPct(root.activeData.change24h) : ""
@@ -540,6 +547,7 @@ Panel {
                 font.bold: true
               }
               Text {
+                textFormat: Text.PlainText
                 visible: !!root.activeData
                 anchors.baseline: bigPrice.baseline
                 text: "24h"
@@ -563,6 +571,7 @@ Panel {
             border.color: Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.2)
 
             Text {
+              textFormat: Text.PlainText
               id: backLabel
               anchors.centerIn: parent
               text: "← " + (root.pinnedData ? root.pinnedData.symbol : "BCH")
@@ -599,6 +608,7 @@ Panel {
           }
 
           Text {
+            textFormat: Text.PlainText
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             visible: !isNaN(root.chartChange)
@@ -647,12 +657,14 @@ Panel {
               spacing: Style.space(2)
 
               Text {
+                textFormat: Text.PlainText
                 text: stat.modelData.label
                 color: root.muted
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
               }
               Text {
+                textFormat: Text.PlainText
                 text: stat.modelData.value
                 color: root.fg
                 font.family: root.fontFamily
@@ -669,6 +681,7 @@ Panel {
           height: footer.implicitHeight
 
           Text {
+            textFormat: Text.PlainText
             id: footer
             text: root.statusText()
             color: root.gateClosed ? root.downColor : root.muted
@@ -676,6 +689,7 @@ Panel {
             font.pixelSize: Style.font.caption
           }
           Text {
+            textFormat: Text.PlainText
             anchors.right: parent.right
             text: "/ search · 1-4 range · r refresh"
             color: Qt.rgba(root.muted.r, root.muted.g, root.muted.b, 0.7)

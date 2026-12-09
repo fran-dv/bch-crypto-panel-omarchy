@@ -2,8 +2,11 @@ import QtQuick
 import Quickshell.Io
 import "Model.js" as Model
 
-// One CoinGecko GET via curl. The HTTP status is appended to stdout with
-// `-w`, so callers get (status, body) with status 0 for transport failures.
+// One CoinGecko GET via curl. The HTTP status and curl's exit code are
+// appended to stdout with `-w`, so callers get (status, body) with status 0
+// for transport failures. curl stops the transfer at Model.MAX_RESPONSE_BYTES,
+// so an oversized response is never buffered here; Model.splitResponse drops
+// whatever an aborted transfer left behind.
 // `tag` rides along so the handler knows what the response was for even
 // if the caller's state moved on while it was in flight.
 //
@@ -26,7 +29,9 @@ Process {
     req._output = ""
     req._streamDone = false
     req._exited = false
-    req.command = ["curl", "-sS", "--max-time", "8", "-w", "\n%{http_code}", url]
+    req.command = ["curl", "-sS", "--proto", "=https", "--max-time", "8",
+                   "--max-filesize", String(Model.MAX_RESPONSE_BYTES),
+                   "-w", "\n%{http_code} %{exitcode}", url]
     req.running = true
     return true
   }

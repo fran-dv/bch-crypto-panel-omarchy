@@ -89,6 +89,7 @@ BarWidget {
       spacing: Style.space(4)
 
       Text {
+        textFormat: Text.PlainText
         anchors.verticalCenter: parent.verticalCenter
         text: root.coinGlyph
         color: button.foreground
@@ -102,6 +103,7 @@ BarWidget {
         spacing: Style.space(3)
 
         Text {
+          textFormat: Text.PlainText
           anchors.verticalCenter: parent.verticalCenter
           text: root.priceText
           color: button.foreground
@@ -111,6 +113,7 @@ BarWidget {
           renderType: Text.NativeRendering
         }
         Text {
+          textFormat: Text.PlainText
           visible: root.hasPrice
           anchors.verticalCenter: parent.verticalCenter
           text: root.arrowText
@@ -131,6 +134,7 @@ BarWidget {
       spacing: Style.space(2)
 
       Text {
+        textFormat: Text.PlainText
         anchors.horizontalCenter: parent.horizontalCenter
         text: root.coinGlyph
         color: button.foreground
@@ -140,6 +144,7 @@ BarWidget {
         renderType: Text.NativeRendering
       }
       Text {
+        textFormat: Text.PlainText
         visible: root.hasPrice
         anchors.horizontalCenter: parent.horizontalCenter
         text: root.arrowText

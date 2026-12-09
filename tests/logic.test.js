@@ -121,3 +121,66 @@ test("curl output splitting and formatting", () => {
   assert.equal(M.formatCompact(5.3e9), "$5.30B")
   assert.equal(M.formatPct(-1.234), "▼1.23%")
 })
+
+test("oversized or aborted responses are discarded before parsing", () => {
+  const M = load("Model.js")
+  // curl reports "<http_code> <exitcode>" on the last line.
+  const ok = M.splitResponse('{"a":1}\n200 0')
+  assert.equal(ok.status, 200)
+  assert.equal(ok.body, '{"a":1}')
+  // A transfer curl aborted (63 = --max-filesize exceeded) is a failure even
+  // though the server answered 200, and its partial body is dropped.
+  const aborted = M.splitResponse('{"a":\n200 63')
+  assert.equal(aborted.status, 0)
+  assert.equal(aborted.body, "")
+  // Anything past the cap is dropped whatever curl said.
+  const big = M.splitResponse("x".repeat(M.MAX_RESPONSE_BYTES + 1) + "\n200 0")
+  assert.equal(big.status, 0)
+  assert.equal(big.body, "")
+  const atCap = M.splitResponse("x".repeat(M.MAX_RESPONSE_BYTES) + "\n200 0")
+  assert.equal(atCap.status, 200)
+  assert.equal(atCap.body.length, M.MAX_RESPONSE_BYTES)
+})
+
+test("remote names and symbols are bounded and stripped of control characters", () => {
+  const M = load("Model.js")
+  const long = "N".repeat(500)
+  const search = M.parseSearch(JSON.stringify({ coins: [
+    { id: "x", name: long, symbol: "s".repeat(500), market_cap_rank: 1 },
+    { id: "i".repeat(500), name: "skipped" },
+    { id: "m", name: '<img src="https://example.invalid/t">\n<b>Coin</b>', symbol: "m\u0000k" }
+  ] }), 6)
+  assert.equal(search.length, 2)
+  assert.equal(search[0].name.length, M.MAX_NAME_LENGTH)
+  assert.equal(search[0].symbol.length, M.MAX_SYMBOL_LENGTH)
+  // Markup is kept as literal text (the views render plain text), but no
+  // line break or control character survives to reshape a row.
+  assert.equal(search[1].name, '<img src="https://example.invalid/t"> <b>Coin</b>')
+  assert.equal(search[1].symbol, "MK")
+
+  // C1 controls, bidi overrides and zero-width marks cannot reorder or spoof a row.
+  assert.equal(M.label("a\u0085b\u202Ec\u200Bd\u2066e\uFEFFf", 64), "abcdef")
+  // An id carrying such characters never reaches a request URL.
+  assert.deepEqual(Array.from(M.parseSearch(JSON.stringify({ coins: [{ id: "bit\u0000coin" }, { id: "b\u202Ec" }] }), 6)), [])
+
+  const quote = M.parseMarkets(JSON.stringify([{ id: "x", name: long, symbol: "s".repeat(500), current_price: 1 }]))
+  assert.equal(quote.name.length, M.MAX_NAME_LENGTH)
+  assert.equal(quote.symbol.length, M.MAX_SYMBOL_LENGTH)
+
+  const cached = M.parsePinnedCache(JSON.stringify({ at: 5, data: { id: "x", name: long, symbol: "s".repeat(500), price: 2 } }))
+  assert.equal(cached.data.name.length, M.MAX_NAME_LENGTH)
+  assert.equal(cached.data.symbol.length, M.MAX_SYMBOL_LENGTH)
+  assert.equal(cached.data.price, 2)
+})
+
+test("every Text in the views renders plain text", () => {
+  for (const file of ["Panel.qml", "PriceChart.qml", "BarWidget.qml"]) {
+    const src = fs.readFileSync(path.join(__dirname, "..", file), "utf8")
+    const blocks = src.split(/^\s*Text \{$/m).slice(1)
+    assert.ok(blocks.length > 0, file + " has Text elements")
+    blocks.forEach((block, i) => {
+      const body = block.slice(0, block.search(/^\s*\}$/m))
+      assert.match(body, /textFormat: Text\.PlainText/, file + " Text #" + (i + 1) + " must set textFormat: Text.PlainText")
+    })
+  }
+})

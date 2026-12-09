@@ -72,7 +72,7 @@ o.bind("SUPER + ALT + C", "Crypto prices", "omarchy-shell shell toggle bch-crypt
 
 ## Network and data
 
-- Prices come from `api.coingecko.com` over HTTPS. Requests carry only a coin id, a chart range, or the search text you type.
+- Prices come from `api.coingecko.com` over HTTPS. Requests carry only a coin id, a chart range, or the search text you type. Responses over 1 MiB are discarded, and coin names from the API are shown as plain text.
 - The price refreshes in the background about once a minute. Results are cached and shared across monitors, so opening the panel repeatedly adds no extra requests.
 - If CoinGecko rate-limits or fails, the plugin waits 60s, then 120s, then 240s before retrying. The last data stays on screen and the footer shows the countdown.
 - The last price is saved to `~/.cache/bch-crypto-panel.json` so the pill has a value right after login.

@@ -127,6 +127,7 @@ Item {
 
   // High / low labels
   Text {
+    textFormat: Text.PlainText
     visible: root.hasData
     anchors.top: parent.top
     anchors.right: parent.right
@@ -136,6 +137,7 @@ Item {
     font.pixelSize: Style.font.caption
   }
   Text {
+    textFormat: Text.PlainText
     visible: root.hasData
     anchors.bottom: parent.bottom
     anchors.right: parent.right
@@ -146,6 +148,7 @@ Item {
   }
 
   Text {
+    textFormat: Text.PlainText
     visible: !root.hasData
     anchors.centerIn: parent
     text: root.loading ? "Loading chart…" : "No chart data"
@@ -229,6 +232,7 @@ Item {
         anchors.centerIn: parent
         spacing: Style.space(2)
         Text {
+          textFormat: Text.PlainText
           text: hoverLayer.pt ? Model.formatPrice(hoverLayer.pt.p) : ""
           color: root.textColor
           font.family: root.fontFamily
@@ -236,6 +240,7 @@ Item {
           font.bold: true
         }
         Text {
+          textFormat: Text.PlainText
           text: hoverLayer.pt ? root.formatTime(hoverLayer.pt.t) : ""
           color: root.mutedColor
           font.family: root.fontFamily
