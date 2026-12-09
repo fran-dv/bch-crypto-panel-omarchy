@@ -20,6 +20,7 @@ omarchy bar move bch-crypto-panel --after omarchy.weather
 
 ```bash
 omarchy plugin update bch-crypto-panel
+omarchy restart shell   # the running shell keeps the old version until it restarts
 ```
 
 Release notes are in [CHANGELOG.md](CHANGELOG.md).
