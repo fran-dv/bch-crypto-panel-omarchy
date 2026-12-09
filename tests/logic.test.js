@@ -1,5 +1,5 @@
 // Unit tests for the plugin's pure JS (request gate, caches, parsing).
-// Run from the repo root: node --test tests/
+// Run from the repo root: node --test
 //
 // The sources are QML `.pragma library` scripts, so they are evaluated in a
 // fresh vm context per test instead of being required as CommonJS modules.

@@ -1,42 +1,54 @@
 # BCH Crypto Panel
 
-A compact Bitcoin Cash price pill for the [Omarchy](https://omarchy.org) bar, with a popup panel showing a live chart, market stats and search for any other coin. Prices come from the free [CoinGecko](https://www.coingecko.com/en/api) API — no API key needed.
+A Bitcoin Cash price pill for the [Omarchy](https://omarchy.org) bar. Click it for a panel with a live chart, market stats and search for any other coin. Prices come from the free [CoinGecko](https://www.coingecko.com/en/api) API, with no API key.
 
-![Panel](assets/panel.png)
-
-## Features
-
-- **Minimal bar pill** — `₿ 268▲`: coin glyph, rounded USD price, and a green/red arrow for the 24h direction. Hover for the exact price and 24h change.
-- **Chart** — 1D / 7D / 30D / 1Y area chart with a hover crosshair and price/time tooltip. Colored by the move over the selected range.
-- **Market stats** — 24h high/low, market cap with rank, and 24h volume.
-- **Coin search** — look up any coin CoinGecko lists. It's a temporary view: closing the panel always returns to BCH.
-- **Theme aware** — up/down colors come from your current Omarchy theme's `green` / `red`, and everything else follows the shell palette.
-- **Polite with the API** — see [API usage](#api-usage). The last price is cached on disk so the pill has a value right after login.
+![The bar pill and the panel it opens, with the BCH price, chart and market stats](preview.png)
 
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/fran-dv/bch-crypto-panel.git
+omarchy plugin add https://github.com/fran-dv/bch-crypto-panel-omarchy.git
 ```
 
-You'll be asked to review, enable and place it. To do it non-interactively:
+You'll be asked to review, enable and place it. To skip the prompts:
 
 ```bash
-omarchy plugin add https://github.com/fran-dv/bch-crypto-panel.git --enable --yes
+omarchy plugin add https://github.com/fran-dv/bch-crypto-panel-omarchy.git --enable --yes
 ```
 
-Move it anywhere in the bar, e.g. right after the weather pill:
+Move it anywhere on the bar, for example right after the weather pill:
 
 ```bash
 omarchy bar move bch-crypto-panel --after omarchy.weather
 ```
 
-Update or remove:
+### Update
 
 ```bash
 omarchy plugin update bch-crypto-panel
-omarchy plugin remove bch-crypto-panel
 ```
+
+Release notes are in [CHANGELOG.md](CHANGELOG.md).
+
+### Remove
+
+```bash
+omarchy plugin remove bch-crypto-panel
+rm -f ~/.cache/bch-crypto-panel.json   # optional: the cached last price
+```
+
+If you added the optional keybinding below, delete that line from `~/.config/hypr/bindings.lua` too.
+
+## Features
+
+- **Bar pill**: coin glyph, USD price, and a green or red arrow for the 24h direction, like `₿ 266.51▲`. Hover for the coin name and 24h change.
+
+  ![The pill on the bar, next to the clock and weather](assets/pill.png)
+
+- **Chart**: 1D / 7D / 30D / 1Y area chart with a hover crosshair and a price and time tooltip, colored by the move over the selected range.
+- **Market stats**: 24h high and low, market cap with rank, and 24h volume.
+- **Coin search**: look up any coin CoinGecko lists. It's a temporary view, and closing the panel always returns to BCH.
+- **Theme aware**: up and down colors come from your Omarchy theme's `green` and `red`, and everything else follows the shell palette.
 
 ## Usage
 
@@ -44,7 +56,7 @@ omarchy plugin remove bch-crypto-panel
 | -------------------- | ----------------------------------------- |
 | Left-click pill      | Toggle panel                              |
 | Middle-click pill    | Refresh now                               |
-| Hover pill           | Exact price and 24h change                |
+| Hover pill           | Coin name, price and 24h change           |
 | `/` or `s`           | Focus search (↑/↓ + Enter to pick a coin) |
 | `1`–`4` or `h` / `l` | Switch chart range                        |
 | `r`                  | Refresh                                   |
@@ -59,38 +71,17 @@ Add to `~/.config/hypr/bindings.lua`:
 o.bind("SUPER + ALT + C", "Crypto prices", "omarchy-shell shell toggle bch-crypto-panel")
 ```
 
-## Notes
+## Requirements
 
-- Requires `curl` and a Nerd Font for the `₿` glyph (both ship with Omarchy).
+`curl` and a Nerd Font for the `₿` glyph. Both ship with Omarchy.
 
-## API usage
+## Network and data
 
-CoinGecko's keyless tier is rate-limited per IP (roughly 5–30 calls/min), so every request goes through a shared gate:
-
-- **One request per window, however often you open the panel.** Prices are reused for 30s after a manual refresh (opening the panel, `r`, middle-click) and refreshed in the background once they're about a minute old. Charts are reused for 1 min (1D) or 5 min (longer ranges), and 30s on a manual refresh. Search results are cached per query for 10 min.
-- **Multi-monitor safe.** The bar exists once per monitor, but all instances share one cache, one in-flight request per resource, and one backoff state, so extra monitors add no extra requests.
-- **Real backoff.** A 429, 5xx or network failure closes the gate for 60s, then 120s, then 240s, for *every* request path including manual refresh. The last data stays on screen and the footer shows the retry countdown.
-
-## Development
-
-```bash
-node --test tests/   # request gate, caches, parsing, formatting
-```
-
-After editing QML, run `omarchy restart shell` to load the changes.
-
-## Files
-
-| File             | Purpose                                       |
-| ---------------- | --------------------------------------------- |
-| `manifest.json`  | Plugin metadata and entry point               |
-| `BarWidget.qml`  | Bar pill                                      |
-| `Panel.qml`      | Popup UI and request orchestration            |
-| `Shared.js`      | Caches, in-flight dedupe and backoff shared by all instances |
-| `Request.qml`    | One curl request returning (status, body)     |
-| `PriceChart.qml` | Canvas area chart with hover crosshair        |
-| `Model.js`       | API URLs, response parsing, number formatting |
+- Prices come from `api.coingecko.com` over HTTPS. Requests carry only a coin id, a chart range, or the search text you type.
+- The price refreshes in the background about once a minute. Results are cached and shared across monitors, so opening the panel repeatedly adds no extra requests.
+- If CoinGecko rate-limits or fails, the plugin waits 60s, then 120s, then 240s before retrying. The last data stays on screen and the footer shows the countdown.
+- The last price is saved to `~/.cache/bch-crypto-panel.json` so the pill has a value right after login.
 
 ## License
 
-MIT
+[MIT](LICENSE)
