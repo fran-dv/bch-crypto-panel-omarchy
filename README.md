@@ -10,12 +10,6 @@ A Bitcoin Cash price pill for the [Omarchy](https://omarchy.org) bar. Click it f
 omarchy plugin add https://github.com/fran-dv/bch-crypto-panel-omarchy.git
 ```
 
-You'll be asked to review, enable and place it. To skip the prompts:
-
-```bash
-omarchy plugin add https://github.com/fran-dv/bch-crypto-panel-omarchy.git --enable --yes
-```
-
 Move it anywhere on the bar, for example right after the weather pill:
 
 ```bash
