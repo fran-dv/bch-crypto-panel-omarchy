@@ -35,7 +35,7 @@ If you added the optional keybinding below, delete that line from `~/.config/hyp
 
 ## Features
 
-- **Bar pill**: coin glyph, USD price, and a green or red arrow for the 24h direction, like `₿ 266.51▲`. Hover for the coin name and 24h change.
+- **Bar pill**: coin glyph, USD price, and a green or red arrow for the 24h direction, like `₿ 266.51▲`. Hover for the coin name and 24h change. On a left or right bar it shrinks to the glyph over the arrow.
 
   ![The pill on the bar, next to the clock and weather](assets/pill.png)
 

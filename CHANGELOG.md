@@ -4,6 +4,21 @@ All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-09
+
+### Fixed
+
+- The pill now fits left and right bars: it shows the coin glyph over the 24h
+  arrow instead of overflowing the bar. The price stays in the tooltip and the
+  panel.
+- Theme colors are read through `Commons.Color`, so they no longer depend on
+  how Qt 6.12 resolves the bare `Color` name.
+
+### Changed
+
+- The default bar section is declared as `centerEnd`, which is where Omarchy
+  already placed the pill.
+
 ## [1.1.0] - 2026-09-23
 
 ### Changed
@@ -38,6 +53,7 @@ All notable changes to this plugin are documented here. The format follows
 - Bar pill with the Bitcoin Cash price and 24h direction.
 - Popup panel with a 1D / 7D / 30D / 1Y chart, market stats and coin search.
 
+[1.1.1]: https://github.com/fran-dv/bch-crypto-panel-omarchy/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/fran-dv/bch-crypto-panel-omarchy/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/fran-dv/bch-crypto-panel-omarchy/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/fran-dv/bch-crypto-panel-omarchy/releases/tag/v1.0.0

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 // Area chart for a [{ t, p }] price series. The line/fill is painted on a
@@ -10,9 +11,9 @@ Item {
 
   property var points: []
   property string range: "1"
-  property color lineColor: Color.accent
-  property color textColor: Color.foreground
-  property color mutedColor: Color.muted
+  property color lineColor: Commons.Color.accent
+  property color textColor: Commons.Color.foreground
+  property color mutedColor: Commons.Color.muted
   property string fontFamily: Style.font.family
   property bool loading: false
 
@@ -208,7 +209,7 @@ Item {
       y: hoverLayer.py - height / 2
       color: root.lineColor
       border.width: 2
-      border.color: Color.popups.background
+      border.color: Commons.Color.popups.background
     }
 
     Rectangle {
@@ -217,7 +218,7 @@ Item {
       width: tipCol.implicitWidth + Style.space(16)
       height: tipCol.implicitHeight + Style.space(10)
       radius: Style.cornerRadius
-      color: Color.popups.background
+      color: Commons.Color.popups.background
       border.width: 1
       border.color: root.withAlpha(root.textColor, 0.18)
       x: hoverLayer.px + gap + width > root.width ? hoverLayer.px - gap - width : hoverLayer.px + gap

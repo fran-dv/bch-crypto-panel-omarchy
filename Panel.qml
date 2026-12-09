@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "Shared.js" as Shared
@@ -59,9 +60,9 @@ Panel {
 
   // Theme market colors (colors.toml green/red), falling back to palette roles.
   property var themeColors: ({ green: "", red: "" })
-  readonly property color upColor: themeColors.green !== "" ? themeColors.green : Color.accent
-  readonly property color downColor: themeColors.red !== "" ? themeColors.red : Color.urgent
-  readonly property color fg: root.bar ? root.bar.foreground : Color.foreground
+  readonly property color upColor: themeColors.green !== "" ? themeColors.green : Commons.Color.accent
+  readonly property color downColor: themeColors.red !== "" ? themeColors.red : Commons.Color.urgent
+  readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.foreground
   readonly property color muted: Qt.darker(fg, 1.5)
   readonly property string fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
 
@@ -331,7 +332,7 @@ Panel {
 
   FileView {
     id: themeFile
-    path: Color.currentThemePath + "/colors.toml"
+    path: Commons.Color.currentThemePath + "/colors.toml"
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
@@ -442,7 +443,7 @@ Panel {
               width: parent.width
               height: resultRow.implicitHeight + Style.space(12)
               radius: Style.cornerRadius
-              color: result.hot ? Style.hoverFillFor(root.fg, Color.accent) : "transparent"
+              color: result.hot ? Style.hoverFillFor(root.fg, Commons.Color.accent) : "transparent"
 
               Row {
                 id: resultRow
@@ -453,7 +454,7 @@ Panel {
 
                 Text {
                   text: result.modelData.name
-                  color: result.hot ? Style.hoverStateColor(root.fg, Color.accent) : root.fg
+                  color: result.hot ? Style.hoverStateColor(root.fg, Commons.Color.accent) : root.fg
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.body
                 }
@@ -557,7 +558,7 @@ Panel {
             width: backLabel.implicitWidth + Style.space(16)
             height: backLabel.implicitHeight + Style.space(8)
             radius: Style.cornerRadius
-            color: backArea.containsMouse ? Style.hoverFillFor(root.fg, Color.accent) : "transparent"
+            color: backArea.containsMouse ? Style.hoverFillFor(root.fg, Commons.Color.accent) : "transparent"
             border.width: 1
             border.color: Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.2)
 
@@ -590,7 +591,7 @@ Panel {
             value: root.range
             focusable: false
             foreground: root.fg
-            background: Color.popups.background
+            background: Commons.Color.popups.background
             fontFamily: root.fontFamily
             fontSize: Style.font.bodySmall
             spacing: Style.space(6)
