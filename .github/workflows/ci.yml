@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # `omarchy plugin validate` needs an Omarchy install, so CI only checks
+      # what it can: the schema version and a semver `version` for releases.
+      - name: Check manifest
+        run: jq -e '.schemaVersion == 1 and (.version | test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' manifest.json
+      - name: Run tests
+        run: node --test
